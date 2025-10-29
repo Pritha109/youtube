@@ -1,0 +1,492 @@
+@font-face {
+  font-family: new;
+  src: url(./NeueHaasDisplayMediumItalic.ttf);
+}
+@font-face {
+  font-family: new;
+  src: url(./NeueHaasDisplayLight.ttf);
+  font-weight:200;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: new;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+#main{
+  /*background-color:black;*/
+  position:relative;
+  z-index:10;
+}
+
+
+#page1 {
+  min-height: 100vh;
+  width: 100%;
+  background-color:rgba(227, 215, 198, 0.89);
+  position: relative;
+  padding: 0 2vw;
+}
+
+nav {
+  padding: 2vw 2vw;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /* 📍Added this to make navbar responsive */
+  flex-wrap: wrap;
+}
+
+nav img {
+  /* 📍Added responsive sizing */
+  max-width: 180px;
+  height: auto;
+}
+
+#nav-part2 {
+  display: flex;
+  gap: 1vw;
+  align-items: center;
+
+  /* 📍Added to wrap nav links if screen is small */
+  flex-wrap: wrap;
+}
+
+#nav-part2 h4 {
+  padding: 10px 20px;
+  border: 1px solid rgba(14, 14, 14, 0.31);
+  border-radius: 50px;
+  font-weight: 500;
+  color: black;
+  position: relative;
+  white-space: nowrap;
+  font-size: 16px;
+  transition: all ease 0.4s;
+  overflow: hidden;
+}
+
+#nav-part2 h4::after {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-color: black;
+  left: 0;
+  bottom: -100%;
+  border-radius: 50%;
+  transition: all ease 0.4s;
+}
+
+#nav-part2 h4:hover::after {
+  bottom: 0;
+  border-radius: 0;
+}
+
+#nav-part2 h4 a {
+  text-decoration: none;
+  color: grey;
+  z-index: 9;
+  position: relative;
+}
+
+#nav-part2 h4:hover a {
+  color: white;
+}
+
+#center {
+  height: 30vw;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid #0000003c;
+  background-color:lightpink;
+
+  /* 📍Fixed typo here */
+  padding-bottom: 2.5vw;
+
+  /* 📍Added wrap for small screens */
+  flex-wrap: wrap;
+}
+
+#left h3 {
+  width: 25vw;
+  font-size: 1.8vw;
+  line-height: 2vw;
+}
+
+#center h1 {
+  font-size: 10vw;
+  line-height: 8vw;
+  text-align: right;
+}
+
+video {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+}
+#hero-shape{
+  position:absolute;
+
+  width:46vw;
+  height:36vw;
+  background-color:rgba(143, 9, 90, 0.7);
+  border-top-left-radius:50%;
+  border-bottom-left-radius:50%;
+  right:0;
+  top:75vh;
+  filter:blur(20px);
+
+  
+}
+#hero-1{
+  height:30vw;
+  width:30vw;
+  background-color:rgba(143, 9, 90, 0.7);
+  border-top-left-radius:50%;
+  border-bottom-left-radius:50%;
+  filter:blur(20px);
+  position:absolute;
+  animation-name:anime1;
+  animation-duration:3s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  animation-direction:alternate;
+}
+#hero-2{
+  height:30vw;
+  width:30vw;
+  background-color:rgba(143, 9, 90, 0.7);
+  border-top-left-radius:50%;
+  border-bottom-left-radius:50%;
+  filter:blur(20px);
+  position:absolute;
+  animation-name:anime1;
+  animation-duration:3s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  animation-direction:alternate;
+}
+#hero-3{
+  height:30vw;
+  width:30vw;
+  /*background:linear-gradient(rgba(143, 9, 90, 0.7),rgba(143, 9, 89, 0.89);*/
+  background-color:rgba(143, 9, 90, 0.7);
+  border-top-left-radius:50%;
+  border-bottom-left-radius:50%;
+  filter:blur(20px);
+  position:absolute;
+  animation-name:anime1;
+  animation-duration:3s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  animation-direction:alternate;
+}
+@keyframes anime1{
+    from{
+    transform: translate(-10%,-10%);
+    }
+    to{
+      transform: translate(10%,10%);
+    }
+}
+#page2 {
+  padding: 4vw;
+  min-height: 100vh;
+  width: 100%;
+  background-color:rgba(223, 159, 198, 0.93);
+  position:relative;
+  
+}
+#moving-text h1{
+  font-size: 7vw;
+  display: inline-block;
+  /* background-color: lightblue; */
+}
+#gola{
+  height:55px;
+  width: 55px;
+  border-radius: 50%;
+  background-color:rgb(250, 5, 169);
+  margin: 1vw 2vw;
+  display: inline-block;
+
+}
+#moving-text {
+  overflow-x:auto;
+  white-space: nowrap;
+}
+#moving-text::-webkit-scrollbar {
+  display: none;
+}
+.con{
+  white-space: nowrap;
+  display: inline-block;
+  animation-name: move;
+  animation-duration: 13s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+@keyframes move{
+  from{
+    transform: translateX(0);
+  }
+  to{
+    transform: translateX(-100%);
+  }
+}
+#page2-bottom{
+  height:60vh;
+  width 100%;
+  background-color:rgba(223, 159, 198, 0.93);
+  padding:4.5vw;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+
+
+}
+#page2-bottom h1{
+  font-size:3.5vw;
+  width:60%;
+  line-height:4vw;
+  z-index:2;
+
+}
+#page2-bottom img{
+  
+  position:relative;
+  border-radius:15px;
+  max-width: 180px;
+  height: auto;
+}
+#bottom-part2{
+  width:20%;
+}
+#bottom-part2 p{
+  font-weight:100;
+  margin-top:2vw;
+  font-size:1vw;
+}
+#page2 #gooey{
+  height:30vw;
+  width:30vw;
+  position:absolute;
+  border-radius:50%;
+  background-color:rgba(143, 9, 90, 0.7);
+  top:50%;
+  left:35%;
+  filter:blur(15px);
+  animation:a1 4s infinite alternate linear;
+
+}
+@keyframes a1{
+    from{
+    transform: translate(-10%,-10%);
+    }
+    to{
+      transform: translate(10%,10%);
+    }
+} 
+#page3{
+  min-height:100vh;
+  width:100%;
+  background-color:rgba(230, 171, 178, 0.93);
+  padding:4vw 0vw;  
+  
+} 
+
+
+.elem{
+  height:150px;
+  width:100%;
+  border-bottom:1px solidrgb(52, 49, 49); 
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:0 2 vw;
+  overflow:hidden;
+  
+}
+.elem h2{
+  font-size:3vw;
+  position:relative;
+  z-index:9; 
+
+}
+.elem .overlay{
+  height:100%;
+  width:100%;
+  background-color:rgba(145, 31, 113, 0.93);
+  position:absolute;
+  left:0;
+  top:-100%;
+  transition:all ease 0.2S; 
+   
+}
+.elem:hover .overlay{
+  top:0;
+}
+#elem-container{
+
+}
+#fixed-image{
+  height:30vw;
+  width:24vw;
+  border-radius:10px;
+  position:fixed;
+  z-index:99;
+  left:50%;
+  top:25%;
+  background-size:cover;
+  background-position:center;
+
+}
+#page4{
+  padding: 2vw;
+  min-height: 50vw;
+  width: 100%;
+  background-color:#EFEAE3;
+  position: relative;
+  display: flex;
+}
+#p4-left{
+  padding: 2vw;
+  min-height: 50vw;
+  width: 40%;
+  background-color:rgb(23, 21, 21);
+  border-radius:20px;
+}
+#page4 #p4-right {
+  min-height: 50vw;
+  width: 60%;
+  background-color: rgb(139, 15, 60);
+  border-radius:20px;
+}
+#page4 #p4-left h1{
+  align-items:center;
+  position :relative;
+  left:25%;
+  color:rgb(145, 138, 140);
+  border-left: 2px solid red;
+  padding:1vw;
+  margin-top:8vw;
+}
+#page4 #p4-left h3{
+  color:rgb(156, 142, 147);
+  margin-left:7vw;
+  padding:2vw;
+  font-weight:50;
+  line-height:1.2;
+}
+#page4 #p4-right img{
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  height:100%;
+}
+#page5{
+  height:50vh;
+  width:100%;
+  background-color:white;
+  padding:5vw 2vw;
+}
+#page6{
+  height:50vw;
+  width:100%;
+}
+
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-slide {
+  font-size: 18px;
+  background:white;
+  border-left:1px solid black;
+  width:30%;
+  padding:0 2vw;
+  
+}
+#footer{
+  position:fixed;
+  z-index:9;
+  height:100vh;
+  width:100%;
+  background-color: #000000;
+  color:white;
+  bottom:0;
+  display:flex;
+  justify-content:flex-end;
+  flex-direction:column;
+  padding:1vw 3vw;
+
+}
+#footer h1{
+  font-size:15vw;
+  padding:10vw 10vw;
+  z-index:9;
+}
+
+#footer-bottom{
+  border-top:1px solid #dadada;
+  height:10vh;
+  width:100%;
+ 
+}
+
+#footer #footer-left{
+  color:rgb(249, 248, 248);
+  font-weight:50; 
+  display:flex;
+  padding:1vw 3vw;
+  z-index:9;
+  text-align:left;
+  margin-top: 100px;
+  position:relative;
+  top: 90px; /* Adjust to move down */
+  left: 20px; /* Optional: keep it aligned left */
+
+
+}
+#footer #footer-right{
+  text-align:right;
+  font-weight:70;
+  z-index:9;
+}
+#footer #footer-div{
+  height:70%;
+  width:100%;
+  background-color:rgb(146, 16, 107);
+  filter:blur(30px);
+  animation:a1 5s infinite alternate linear;
+  position:fixed;
+  top:0.5%;
+  border-radius:0 0 0 90%;
+
+  
+}
+@keyframes a1{
+    from{
+    transform: translate(0%,-20%);
+    }
+    to{
+      transform: translate(0%,0%);
+    }
+}
+.swiper-slide h2 {
+  font-weight:5;
+  font-size:0.9vw;
+}
+
